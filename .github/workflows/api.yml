@@ -1,0 +1,17 @@
+# Verifica que la API en Rust compile en cada cambio
+name: Compilar API
+on:
+  push:
+    paths: ['api/**']
+  pull_request:
+    paths: ['api/**']
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: api } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: api }
+      - run: cargo build --release
