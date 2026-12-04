@@ -3,8 +3,20 @@ import { createClient } from '@supabase/supabase-js'
 const CFG = window.FARMACIA_CONFIG || {}
 export const API_URL = (CFG.apiUrl || '').replace(/\/$/, '')
 
-// Supabase se usa solo para el inicio de sesión; los datos van por la API en Rust
-export const supabase = createClient(CFG.supabaseUrl || 'https://x.supabase.co', CFG.supabaseAnonKey || 'x')
+// Supabase se usa solo para el inicio de sesión; los datos van por la API en Rust.
+// Si config.js no trae supabaseUrl / supabaseAnonKey, se piden a la API.
+export let supabase = null
+
+export async function iniciarConexion() {
+  let url = CFG.supabaseUrl, clave = CFG.supabaseAnonKey
+  if (!url || !clave) {
+    const r = await fetch(`${API_URL}/api/publico/config`)
+    if (!r.ok) throw new Error(`La API respondió ${r.status}`)
+    const c = await r.json()
+    url = c.supabase_url; clave = c.supabase_anon_key
+  }
+  supabase = createClient(url, clave)
+}
 
 /** Llama a la API en Rust con el token de la sesión. */
 export async function api(ruta, { metodo = 'GET', datos } = {}) {
