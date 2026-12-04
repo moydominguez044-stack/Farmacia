@@ -1,13 +1,11 @@
 // =====================================================================
-//  CONFIGURACIÓN DE CONEXIÓN — edite estos valores con los de su proyecto
-//  Supabase > Project Settings > API  (URL y clave "anon" / publishable)
-//  La clave anon es pública: es seguro dejarla aquí.
+//  CONFIGURACIÓN DE CONEXIÓN
+//  apiUrl: dirección de la API en Rust (Render). En desarrollo: http://localhost:8080
+//  supabaseUrl / supabaseAnonKey son opcionales: si se dejan vacíos,
+//  la app los pide a la API (que los toma de sus variables de entorno).
 // =====================================================================
 window.FARMACIA_CONFIG = {
-  // URL de la API en Rust (Render, Fly.io, o http://localhost:8080 en desarrollo)
-  apiUrl: 'http://localhost:8080',
-
-  // Proyecto de Supabase (solo se usa para iniciar sesión)
-  supabaseUrl: 'https://SU-PROYECTO.supabase.co',
-  supabaseAnonKey: 'SU-CLAVE-ANON',
+  apiUrl: 'https://farmacia-api-exa5.onrender.com',
+  supabaseUrl: '',
+  supabaseAnonKey: '',
 }
