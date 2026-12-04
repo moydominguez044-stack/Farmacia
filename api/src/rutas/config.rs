@@ -32,7 +32,11 @@ async fn config_publica(State(s): State<AppState>) -> Resultado<JsonValor> {
     ))
     .fetch_optional(&s.db)
     .await?;
-    Ok(Json(v.unwrap_or(json!({}))))
+    let mut v = v.unwrap_or(json!({}));
+    // Datos públicos de Supabase para que el frontend no los necesite en config.js
+    v["supabase_url"] = json!(s.supabase_url);
+    v["supabase_anon_key"] = json!(s.supabase_anon);
+    Ok(Json(v))
 }
 
 async fn yo(u: Usuario) -> Json<Usuario> {
